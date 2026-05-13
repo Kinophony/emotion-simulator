@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #08080f;
+  --calm-color: #a8c5e8;
+  --energy-color: #f4a96a;
+  --tense-color: #e87070;
+  --joy-color: #a8e8b4;
+  --text: #d4cfc8;
+  --muted: #454040;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+#header {
+  position: relative;
+  z-index: 10;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.app-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: #e8e4de;
+}
+
+.app-title span {
+  font-style: italic;
+  opacity: 0.6;
+}
+
+#emotion-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.04);
+  transition: all 0.8s ease;
+  color: var(--text);
+}
+
+#main {
+  flex: 1;
+  display: flex;
+  position: relative;
+  z-index: 5;
+}
+
+#camera-wrap {
+  flex: 1;
+  position: relative;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0.2;
+  display: block;
+}
+
+#pose-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+
+#aura-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#sidebar {
+  width: 200px;
+  background: rgba(8,8,15,0.85);
+  border-left: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  gap: 20px;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.meter-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meter-name {
+  font-size: 10px;
+  color: var(--muted);
+  width: 52px;
+  flex-shrink: 0;
+}
+
+.meter-bar {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.music-state {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.music-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+}
+
+.music-key {
+  color: var(--muted);
+}
+
+.music-val {
+  color: var(--text);
+  font-weight: 500;
+}
+
+#start-btn {
+  margin-top: auto;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+
+#start-btn:hover { background: rgba(255,255,255,0.06); }
+
+#start-btn.active {
+  border-color: var(--tense-color);
+  color: var(--tense-color);
+}
+
+#hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#hint-main {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 8px;
+}
+
+#hint-sub {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 200;
+}
+
+#loading h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: var(--text);
+}
+
+.load-bar-wrap {
+  width: 160px;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+
+.load-bar {
+  height: 100%;
+  background: var(--text);
+  width: 0%;
+  transition: width 0.4s;
+}
+
+#load-msg {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}

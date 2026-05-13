@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emotion Simulator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div id="loading">
+  <h1>Emotion Simulator</h1>
+  <div class="load-bar-wrap"><div class="load-bar" id="lbar"></div></div>
+  <div id="load-msg">LOADING...</div>
+</div>
+
+<div id="header">
+  <div class="app-title">Emotion <span>Simulator</span></div>
+  <div id="emotion-label">WAITING...</div>
+</div>
+
+<div id="main">
+  <div id="camera-wrap">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="pose-canvas"></canvas>
+    <canvas id="aura-canvas"></canvas>
+
+    <div id="hint">
+      <div id="hint-main">あなたの動きが音楽になる</div>
+      <div id="hint-sub">全身をカメラに映してSTARTを押す</div>
+    </div>
+  </div>
+
+  <div id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">ENERGY</div>
+      <div class="meter-wrap">
+        <div class="meter-row">
+          <div class="meter-name">MOTION</div>
+          <div class="meter-bar"><div class="meter-fill" id="m-motion" style="background:#a8c5e8"></div></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-name">CALM</div>
+          <div class="meter-bar"><div class="meter-fill" id="m-calm" style="background:#a8c5e8"></div></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-name">ENERGY</div>
+          <div class="meter-bar"><div class="meter-fill" id="m-energy" style="background:#f4a96a"></div></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-name">TENSION</div>
+          <div class="meter-bar"><div class="meter-fill" id="m-tension" style="background:#e87070"></div></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-name">JOY</div>
+          <div class="meter-bar"><div class="meter-fill" id="m-joy" style="background:#a8e8b4"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">MUSIC STATE</div>
+      <div class="music-state">
+        <div class="music-row"><span class="music-key">MODE</span><span class="music-val" id="ms-mode">—</span></div>
+        <div class="music-row"><span class="music-key">BPM</span><span class="music-val" id="ms-bpm">—</span></div>
+        <div class="music-row"><span class="music-key">REVERB</span><span class="music-val" id="ms-reverb">—</span></div>
+        <div class="music-row"><span class="music-key">LAYERS</span><span class="music-val" id="ms-layers">—</span></div>
+      </div>
+    </div>
+
+    <button id="start-btn" onclick="togglePlay()">START</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="js/audio.js"></script>
+<script src="js/visualizer.js"></script>
+<script src="js/tracker.js"></script>
+</body>
+</html>
