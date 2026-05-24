@@ -137,3 +137,14 @@ async function boot() {
 }
 
 boot();
+
+const camToggleBtn = document.getElementById('cam-toggle-btn');
+let showCameraImage = true;
+
+camToggleBtn.addEventListener('click', () => {
+  showCameraImage = !showCameraImage;
+  const vid = document.getElementById('video');
+  vid.classList.toggle('cam-off', !showCameraImage);
+  camToggleBtn.textContent = showCameraImage ? '📷 OFF' : '📷 ON';
+  camToggleBtn.classList.toggle('active', !showCameraImage);
+});
